@@ -1,46 +1,34 @@
-# NOMAD STUDIOS — Official Website V1.0
+# NOMAD STUDIOS — Website 2.0
 
-Публичный сайт-портфолио независимой студии. HTML/CSS/JavaScript, статическая сборка на Node.js, без runtime-зависимостей и платных сервисов.
-
-- Сайт: https://mamba001net-a11y.github.io/nomad-studios-website/
-- Репозиторий: https://github.com/mamba001net-a11y/nomad-studios-website
-- Локальный проект: `D:\NOMAD_WEBSITE`
+Статическое технологическое портфолио: 15 проектных URL, Engineering Portfolio, Sources & licenses, главная и 404. Сохранены все прежние URL продуктов и официальные социальные ссылки. Резервная ветка: `backup/pre-rebuild-2026-12-13`.
 
 ## Запуск
 
-Нужны Node.js 22+ и любой статический HTTP-сервер. Для команды dev используется Python 3.
-
 ```powershell
 npm run build
+python qa.py
 npm run dev
 ```
 
-Откройте http://localhost:4173. Файлы `dist/` генерируются автоматически; редактировать нужно исходники. Для локальной сборки с production SEO:
+Открыть http://localhost:4173/. Зависимости сборки: Node.js 22+; Python 3 нужен для проверки/локального HTTP-сервера. Runtime-зависимостей нет. `dist/` генерируется, в Git не хранится. Workflow GitHub Pages сохраняется: push в main собирает и публикует dist.
 
-```powershell
-$env:SITE_URL='https://mamba001net-a11y.github.io/nomad-studios-website/'
-npm run build
-```
+## Контент
 
-## Структура
+- `website-v2.mjs`, объект `embedded.projects`: реальные статусы, RU/EN, технологии, возможности, ограничения, галереи.
+- `website-v2.mjs`, объект `embedded.certificates`: профессиональный список; `pdf` и `verify` принимают только реальные опубликованные ссылки. Пустые значения отображаются как «ссылка ожидается».
+- `data/socials.json`: прежние официальные ссылки.
+- `public/assets/media`: оптимизированные локальные WebP, большие и малые варианты.
+- `build.mjs`: вход в `website-v2.mjs` — HTML, SEO/OG, sitemap, robots, 404.
+- `website-v2.mjs`, JS_SOURCE и CSS_SOURCE: язык, меню, фильтры, схема, оформление и reduced motion.
 
-- `build.mjs` — сборка семантических HTML-страниц, sitemap, robots и SEO.
-- `data/projects.json` — проекты и двуязычные описания.
-- `data/socials.json` — официальные социальные ссылки.
-- `data/site.json` — название, описания и резервный URL.
-- `data/news.json` — новости; пустой массив скрывает раздел целиком.
-- `public/assets/` — стили, JavaScript, локальные шрифты, favicon, обложки.
-- `.github/workflows/pages.yml` — автоматическая сборка и публикация main на GitHub Pages.
-- `artwork.py` — необязательный исходник процедурных концептуальных изображений (Pillow). Для обычной сборки не требуется.
+Проектные ссылки имеют вид `nomad-vr.html` и работают при прямом открытии/перезагрузке на GitHub Pages. Язык сохраняется в localStorage; `?lang=ru` и `?lang=en` задают язык явно. Без JavaScript доступен русский HTML.
 
-Подробная инструкция: [ADDING_CONTENT.md](ADDING_CONTENT.md). Отчёт: [WEBSITE_REPORT.md](WEBSITE_REPORT.md).
+## Прозрачность
 
-## Обновление
+Кадры разработки подписаны. Диагностические/синтетические позы NOMAD VR не выдаются за live tracking. GHOST DRIVER показывает именно прототип вождения NØMAD. ABSOLUTE: DEATH показывает Alpha Babylon.js; историческая Flax-версия отделена. Отсутствующие материалы не заменяются выдуманными игровыми обложками. На сайте нет выдуманных сертификатов или ссылок на загрузку продуктов.
 
-Измените исходники, проверьте локальную сборку и отправьте коммит в `main`. GitHub Actions соберёт и опубликует сайт. В настройках Pages должен быть выбран источник GitHub Actions. Никакие токены в репозиторий добавлять не нужно.
+Источники и статус лицензий: `IMAGE_SOURCES.md`, публичная `credits.html`. Наличие скриншотов не означает подтверждённые права на все исходные модели или готовый коммерческий релиз.
 
-## Дизайн и приватность
+## Доставка через редактор GitHub
 
-Оригинальный геометрический знак NOMAD, процедурные концептуальные изображения и CSS-композиция. Обложки не являются скриншотами продуктов. Manrope и Unbounded размещаются локально; лицензии OFL лежат рядом со шрифтами. Нет форм, аналитики, встроенных трекеров или Telegram API. LocalStorage хранит только язык.
-
-Контент на русском по умолчанию, English переключается в шапке и сохраняется локально. HTML содержит начальное русское содержимое без зависимости от JavaScript. Внешние площадки открываются только по действию пользователя.
+Активный исходник Website 2.0 — website-v2.mjs: данные embedded, CSS_SOURCE, JS_SOURCE и HTML-шаблоны. Legacy data/projects.json и стили прежней версии сохранены, но активный сборщик использует встроенные данные. Четыре data/media-N.json содержат base64 исходных WebP; сборка декодирует их в public/assets/media перед копированием в dist. Это сделано для публикации через авторизованный веб-редактор без расширения прав Chrome и без извлечения токенов. Runtime посетителей не декодирует base64 и не загружает эти JSON. После сборки редактирование сгенерированных public/assets/style.css и app.js не сохраняется: меняйте CSS_SOURCE / JS_SOURCE в website-v2.mjs.
